@@ -1294,6 +1294,15 @@
     touchX = null;
   }, {passive:true});
 
+  var igItems = Array.prototype.slice.call(document.querySelectorAll('.ig-item'));
+  var igAll = igItems.map(function(b){ return b.getAttribute('data-full'); }).join(',');
+  igItems.forEach(function(b, idx){
+    b.setAttribute('data-photos', igAll);
+    b.setAttribute('data-name', 'Instagram Arte Vibe');
+    b.setAttribute('data-catlabel', 'Do Instagram');
+    b.addEventListener('click', function(){ openLb(b); showLb(idx); });
+  });
+
   /* Construtor de pedido de orçamento */
   var chips = document.querySelectorAll("#serviceChips .chip");
   var qName = document.getElementById("qName");
