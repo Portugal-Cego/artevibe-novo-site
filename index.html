@@ -1,0 +1,1312 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Arte Vibe — Design, impressão e aplicação de vinil em Sintra e num raio de 100 km. Viaturas e frotas, lojas e montras, reclamos luminosos, letras 3D e sinalética." />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<title>Arte Vibe — Design &amp; Print | A sua marca, impossível de ignorar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0b0b0d;
+    --ink-2:#141418;
+    --paper:#f4f2ed;
+    --paper-2:#ebe8e0;
+    --red:#e30613;
+    --red-dark:#a90410;
+    --white:#ffffff;
+    --mut-dark:#b9b9c1;
+    --mut-light:#54555c;
+    --line-dark:#28282f;
+    --line-light:#d9d5ca;
+    --wa:#1faa55;
+    --display:"Anton", "Archivo", sans-serif;
+    --body:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{
+    font-family:var(--body);
+    background:var(--ink);
+    color:var(--white);
+    line-height:1.55;
+    overflow-x:clip;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  ::selection{background:var(--red);color:#fff}
+  :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+  .wrap{width:min(1440px,100%);margin-inline:auto;padding-inline:clamp(20px,5vw,72px)}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:fixed;top:0;left:0;right:0;width:100%;max-width:100vw;z-index:60;
+    transition:background .3s ease,border-color .3s ease,backdrop-filter .3s ease;
+    border-bottom:1px solid transparent;
+  }
+  .site-header.scrolled{background:rgba(11,11,13,.9);backdrop-filter:blur(12px);border-bottom-color:var(--line-dark)}
+  .header-in{display:flex;align-items:center;gap:28px;padding-block:16px;max-width:100%}
+  .logo{display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:1.45rem;letter-spacing:.04em;line-height:1}
+  .logo .mark{
+    width:38px;height:38px;background:var(--red);color:#fff;display:grid;place-items:center;
+    font-size:1.15rem;transform:rotate(-4deg);flex:none;
+    clip-path:polygon(0 0,100% 0,100% 82%,82% 100%,0 100%);
+  }
+  .logo em{font-style:normal;color:var(--red)}
+  .logo small{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.32em;color:var(--mut-dark);margin-top:3px}
+  .main-nav{display:flex;gap:30px;margin-left:auto}
+  .main-nav a{
+    font-weight:600;font-size:.95rem;color:var(--mut-dark);position:relative;padding:8px 2px;min-height:36px;
+    display:inline-flex;align-items:center;
+  }
+  .main-nav a::after{content:"";position:absolute;left:0;bottom:2px;height:3px;width:0;background:var(--red);transition:width .25s ease}
+  .main-nav a:hover{color:#fff}
+  .main-nav a:hover::after{width:100%}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-weight:800;font-size:1rem;line-height:1;padding:17px 30px;min-height:52px;
+    border:2px solid transparent;border-radius:999px;transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red-dark)}
+  .btn-ghost{background:transparent;color:#fff;border-color:#3c3c45}
+  .btn-ghost:hover{border-color:#fff}
+  .btn-ink{background:var(--ink);color:#fff}
+  .btn-ink:hover{background:#000}
+  .btn-white{background:#fff;color:var(--ink)}
+  .btn-head{padding:13px 24px;min-height:46px;font-size:.95rem}
+  .menu-btn{
+    display:none;margin-left:auto;background:transparent;border:2px solid #3c3c45;color:#fff;
+    border-radius:999px;padding:10px 20px;font-weight:800;min-height:44px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;background:var(--ink);
+    padding:150px 0 0;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(720px 520px at 88% 8%, rgba(227,6,19,.34), transparent 62%),
+      radial-gradient(rgba(255,255,255,.13) 1px, transparent 1.4px);
+    background-size:auto,26px 26px;
+    mask-image:linear-gradient(to bottom,#000 55%,transparent 96%);
+    -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 96%);
+  }
+  .hero-grid{
+    position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,64px);
+    align-items:center;padding-bottom:clamp(56px,7vw,96px);
+  }
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.8rem;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--mut-dark);
+    border:1px solid var(--line-dark);border-radius:999px;padding:9px 16px;margin-bottom:28px;background:rgba(255,255,255,.03);
+  }
+  .hero-tag i{width:9px;height:9px;background:var(--red);display:block;transform:rotate(45deg);flex:none}
+  .hero h1{
+    font-family:var(--display);font-weight:400;text-transform:uppercase;
+    font-size:clamp(3.1rem,6.8vw,6.6rem);line-height:.94;letter-spacing:.005em;
+  }
+  .hero h1 .outline{
+    white-space:nowrap;
+    color:transparent;-webkit-text-stroke:2.5px var(--red);
+  }
+  .hero h1 .red{color:var(--red)}
+  .hero p.lead{color:var(--mut-dark);font-size:clamp(1.05rem,1.5vw,1.25rem);max-width:34em;margin:28px 0 36px}
+  .hero p.lead strong{color:#fff}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+  .hero-stats{
+    display:flex;flex-wrap:wrap;gap:clamp(24px,3.4vw,52px);margin-top:52px;
+    border-top:1px solid var(--line-dark);padding-top:26px;
+  }
+  .hero-stats div b{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,2.6vw,2.4rem);line-height:1;display:block}
+  .hero-stats div b span{color:var(--red)}
+  .hero-stats div small{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut-dark);display:block;margin-top:7px}
+  .hero-media{position:relative}
+  .hero-media::before{
+    content:"";position:absolute;inset:0;background:var(--red);
+    transform:translate(18px,18px);
+    clip-path:polygon(7% 0,100% 0,100% 100%,0 100%);
+  }
+  .hero-media img{
+    position:relative;width:100%;aspect-ratio:4/3.4;object-fit:cover;
+    clip-path:polygon(7% 0,100% 0,100% 100%,0 100%);
+  }
+  .badge-spin{
+    position:absolute;left:-46px;bottom:-30px;width:128px;height:128px;z-index:2;
+    filter:drop-shadow(0 14px 28px rgba(0,0,0,.5));
+  }
+  .badge-spin .disc{position:absolute;inset:0;background:var(--red);border-radius:50%}
+  .badge-spin svg{position:absolute;inset:0;animation:spin 16s linear infinite}
+  .badge-spin svg text{font-family:var(--mono);font-size:10.5px;letter-spacing:2.6px;fill:#fff;font-weight:600}
+  .badge-spin .core{
+    position:absolute;inset:0;display:grid;place-items:center;
+    font-family:var(--display);font-size:1.5rem;color:#fff;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- Marquee ---------- */
+  .marquee-zone{position:relative;background:var(--ink);padding:6px 0 34px;overflow:hidden}
+  .marquee{
+    background:var(--red);color:#fff;transform:rotate(-1.3deg) scale(1.02);
+    overflow:hidden;padding:14px 0;border-block:2px solid #000;
+  }
+  .marquee-track{display:flex;width:max-content;animation:marquee 26s linear infinite}
+  .marquee-track span{
+    font-family:var(--display);text-transform:uppercase;font-size:clamp(1.15rem,2.2vw,1.7rem);
+    letter-spacing:.05em;padding-right:.7em;white-space:nowrap;line-height:1.1;
+  }
+  .marquee-track span i{font-style:normal;color:var(--ink);padding-right:.7em}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* ---------- Sections common ---------- */
+  section{position:relative}
+  .section-pad{padding-block:clamp(72px,9vw,128px)}
+  .sec-index{
+    font-family:var(--mono);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;
+    display:flex;align-items:center;gap:12px;margin-bottom:20px;font-weight:600;
+  }
+  .sec-index::before{content:"";width:34px;height:3px;background:var(--red);display:block}
+  h2.sec-title{
+    font-family:var(--display);font-weight:400;text-transform:uppercase;
+    font-size:clamp(2.5rem,5.6vw,4.9rem);line-height:.98;letter-spacing:.005em;
+  }
+  h2.sec-title .red{color:var(--red)}
+  h2.sec-title .outline{color:transparent;-webkit-text-stroke:2.5px var(--red)}
+  .sec-sub{font-size:1.08rem;max-width:44em;margin-top:18px}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Trabalhos ---------- */
+  .trabalhos{background:var(--paper);color:var(--ink)}
+  .trabalhos .sec-index{color:var(--mut-light)}
+  .trabalhos .sec-sub{color:var(--mut-light)}
+  .trab-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:28px;justify-content:space-between}
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin:42px 0 14px}
+  .filter-btn{
+    background:transparent;border:2px solid var(--ink);color:var(--ink);border-radius:999px;
+    padding:11px 22px;font-weight:800;font-size:.95rem;min-height:46px;
+    transition:background .2s ease,color .2s ease,transform .2s ease;
+  }
+  .filter-btn:hover{transform:translateY(-2px)}
+  .filter-btn[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .filter-btn[aria-pressed="true"] .n{color:var(--red)}
+  .filter-btn .n{font-family:var(--mono);font-size:.78rem;font-weight:600;margin-left:6px;color:var(--red)}
+  .works-count{font-family:var(--mono);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut-light);margin-bottom:26px}
+  .works-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px;grid-auto-flow:dense;gap:16px}
+  .work{position:relative;overflow:hidden;background:var(--ink);text-align:left;border:0;padding:0;width:100%;height:100%}
+  .work.w2{grid-column:span 2}
+  .work.h2{grid-row:span 2}
+  .work img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s ease}
+  .work:hover img,.work:focus-visible img{transform:scale(1.06)}
+  .work::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(5,5,7,.82) 0%,rgba(5,5,7,.18) 42%,transparent 62%);
+    pointer-events:none;
+  }
+  .work .num{
+    position:absolute;top:14px;left:14px;z-index:2;background:var(--red);color:#fff;
+    font-family:var(--mono);font-size:.82rem;font-weight:600;padding:6px 11px;letter-spacing:.08em;
+  }
+  .work .plus{
+    position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border-radius:50%;
+    background:rgba(255,255,255,.14);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;
+    font-size:1.35rem;font-weight:400;line-height:1;transition:background .25s ease,transform .25s ease;
+  }
+  .work:hover .plus{background:var(--red);transform:rotate(90deg)}
+  .work .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px;color:#fff}
+  .work .cap .cat{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#ffb3b8;display:block;margin-bottom:5px;
+  }
+  .work .cap .name{font-weight:800;font-size:1.06rem;line-height:1.25;display:block}
+  .work.hide{display:none}
+  .work-cta{
+    grid-column:span 3;background:var(--red);color:#fff;display:flex;flex-direction:column;justify-content:center;
+    padding:clamp(24px,3vw,44px);gap:8px;position:relative;overflow:hidden;
+  }
+  .work-cta::after{
+    content:"→";position:absolute;right:18px;bottom:-38px;font-family:var(--display);
+    font-size:9rem;line-height:1;color:rgba(0,0,0,.18);pointer-events:none;
+  }
+  .work-cta b{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.02;max-width:12em}
+  .work-cta span{font-weight:600;opacity:.92}
+  .work-cta a{
+    align-self:flex-start;margin-top:12px;background:#fff;color:var(--ink);font-weight:800;
+    padding:13px 26px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;position:relative;z-index:1;
+    transition:transform .2s ease;
+  }
+  .work-cta a:hover{transform:translateY(-2px)}
+
+  /* ---------- Serviços ---------- */
+  .servicos{background:var(--ink)}
+  .servicos .sec-index{color:var(--mut-dark)}
+  .servicos .sec-sub{color:var(--mut-dark)}
+  .serv-list{margin-top:56px;border-top:1px solid var(--line-dark)}
+  .serv-row{
+    position:relative;display:grid;grid-template-columns:96px minmax(0,1.05fr) minmax(0,1fr) 64px;gap:clamp(16px,3vw,44px);
+    align-items:center;width:100%;text-align:left;background:transparent;color:#fff;border:0;
+    border-bottom:1px solid var(--line-dark);padding:34px 18px;overflow:hidden;isolation:isolate;
+  }
+  .serv-row::before{
+    content:"";position:absolute;inset:0;background:var(--red);z-index:-1;
+    transform:scaleY(0);transform-origin:bottom;transition:transform .38s cubic-bezier(.2,.8,.2,1);
+  }
+  .serv-row:hover::before,.serv-row:focus-visible::before{transform:scaleY(1)}
+  .serv-num{
+    font-family:var(--display);font-size:clamp(2rem,3.4vw,3.1rem);line-height:1;
+    color:transparent;-webkit-text-stroke:1.6px #55555f;transition:-webkit-text-stroke-color .3s ease;
+  }
+  .serv-row:hover .serv-num{-webkit-text-stroke-color:#fff}
+  .serv-row h3{
+    font-family:var(--display);font-weight:400;text-transform:uppercase;
+    font-size:clamp(1.45rem,2.7vw,2.35rem);line-height:1.04;
+  }
+  .serv-row p{color:var(--mut-dark);font-size:1rem;transition:color .3s ease}
+  .serv-row:hover p{color:#ffe2e4}
+  .serv-arrow{
+    width:56px;height:56px;border-radius:50%;border:2px solid #3c3c45;display:grid;place-items:center;
+    font-size:1.4rem;justify-self:end;transition:background .3s ease,border-color .3s ease,transform .3s ease;
+  }
+  .serv-row:hover .serv-arrow{background:#fff;color:var(--red);border-color:#fff;transform:rotate(-38deg)}
+  .serv-hint{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut-dark);margin-top:22px}
+  .process{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:72px;
+    border:1px solid var(--line-dark);
+  }
+  .process div{padding:30px 26px;min-width:0;border-right:1px solid var(--line-dark);background:var(--ink-2)}
+  .process div:last-child{border-right:0}
+  .process b{font-family:var(--mono);color:var(--red);font-size:.85rem;letter-spacing:.16em;display:block;margin-bottom:12px}
+  .process h4{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.45rem;line-height:1.05;margin-bottom:8px}
+  .process p{color:var(--mut-dark);font-size:.94rem}
+
+  /* ---------- Sobre ---------- */
+  .sobre{background:var(--paper);color:var(--ink)}
+  .sobre .sec-index{color:var(--mut-light)}
+  .sobre-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,5vw,84px);align-items:center}
+  .sobre-media{position:relative}
+  .sobre-media::before{
+    content:"";position:absolute;inset:0;border:3px solid var(--ink);transform:translate(-16px,16px);pointer-events:none;
+  }
+  .sobre-media img{position:relative;width:100%;aspect-ratio:4/3.2;object-fit:cover;filter:grayscale(35%) contrast(1.05);transition:filter .5s ease}
+  .sobre-media:hover img{filter:none}
+  .sobre-media .stamp{
+    position:absolute;right:-14px;top:-22px;background:var(--ink);color:#fff;z-index:2;
+    font-family:var(--display);text-transform:uppercase;font-size:1.05rem;letter-spacing:.05em;
+    padding:12px 20px;transform:rotate(3deg);
+  }
+  .sobre-media .stamp span{color:var(--red)}
+  .sobre p{color:var(--mut-light);font-size:1.08rem;margin-top:20px;max-width:38em}
+  .sobre p strong{color:var(--ink)}
+  .stats-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px;border-top:3px solid var(--ink);padding-top:30px}
+  .stats-row b{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,4.4vw,3.9rem);line-height:1;color:var(--red);display:block}
+  .stats-row small{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut-light);display:block;margin-top:9px;line-height:1.5}
+
+  /* ---------- Contacto ---------- */
+  .contacto{background:var(--red);color:#fff;overflow:hidden}
+  .contacto::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(rgba(0,0,0,.16) 1px,transparent 1.5px);background-size:24px 24px;
+    mask-image:linear-gradient(to left,#000,transparent 55%);
+    -webkit-mask-image:linear-gradient(to left,#000,transparent 55%);
+  }
+  .contacto .sec-index{color:#ffd7da}
+  .contacto .sec-index::before{background:#fff}
+  .contacto-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(40px,5vw,88px);align-items:start}
+  .contacto h2.sec-title{font-size:clamp(2.7rem,5.8vw,5.2rem)}
+  .contacto h2 .ink{color:var(--ink)}
+  .contacto .lead{font-size:1.12rem;color:#ffe3e5;margin-top:22px;max-width:30em}
+  .direct{margin-top:46px;border-top:2px solid rgba(255,255,255,.35)}
+  .direct a{
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+    padding:20px 4px;border-bottom:2px solid rgba(255,255,255,.35);min-height:64px;
+    font-weight:800;font-size:clamp(1.05rem,2vw,1.35rem);transition:padding-left .25s ease,background .25s ease;
+  }
+  .direct a:hover{padding-left:16px;background:rgba(0,0,0,.1)}
+  .direct a small{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#ffd7da;font-weight:600;display:block;margin-bottom:3px}
+  .direct a .arr{font-family:var(--display);font-size:1.6rem;flex:none}
+  .quote-card{
+    background:var(--paper);color:var(--ink);padding:clamp(26px,3.4vw,44px);
+    box-shadow:22px 22px 0 rgba(0,0,0,.28);
+  }
+  .quote-card h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(1.7rem,2.6vw,2.3rem);line-height:1.02}
+  .quote-card .q-sub{color:var(--mut-light);margin:10px 0 26px;font-size:.98rem}
+  .q-label{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut-light);display:block;margin:0 0 12px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px}
+  .chip{
+    border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;
+    padding:10px 18px;font-weight:700;font-size:.92rem;min-height:44px;
+    transition:background .2s ease,color .2s ease,transform .2s ease;
+  }
+  .chip:hover{transform:translateY(-2px)}
+  .chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+  .q-field{margin-bottom:20px}
+  .q-field input,.q-field textarea{
+    width:100%;font-family:var(--body);font-size:1rem;color:var(--ink);
+    background:#fff;border:2px solid var(--line-light);border-radius:0;padding:15px 16px;min-height:52px;
+    transition:border-color .2s ease;
+  }
+  .q-field textarea{min-height:104px;resize:vertical;line-height:1.5}
+  .q-field input:focus,.q-field textarea:focus{outline:none;border-color:var(--red)}
+  .q-preview{
+    background:var(--ink);color:#e8e8ec;font-family:var(--mono);font-size:.86rem;line-height:1.65;
+    padding:18px;margin:6px 0 24px;white-space:pre-wrap;word-break:break-word;
+  }
+  .q-preview::before{content:"A sua mensagem";display:block;color:var(--red);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:9px;font-weight:600}
+  .q-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn-wa{background:var(--wa);color:#fff;flex:1}
+  .btn-wa:hover{background:#178a44}
+  .btn-outline-ink{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn-outline-ink:hover{background:var(--ink);color:#fff}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);padding-top:64px;overflow:hidden}
+  .foot-top{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:center;padding-bottom:44px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:8px 28px}
+  .foot-links a{color:var(--mut-dark);font-weight:600;padding:8px 2px;min-height:36px;display:inline-flex;align-items:center}
+  .foot-links a:hover{color:#fff}
+  .foot-giant{
+    font-family:var(--display);text-transform:uppercase;text-align:center;line-height:.78;
+    font-size:min(14.5vw,15rem);letter-spacing:.01em;white-space:nowrap;
+    color:transparent;-webkit-text-stroke:2px #34343d;user-select:none;transform:translateY(12%);
+  }
+  .foot-giant span{-webkit-text-stroke-color:rgba(227,6,19,.65)}
+  .foot-bottom{
+    border-top:1px solid var(--line-dark);padding:24px 0 110px;
+    display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;
+    color:var(--mut-dark);font-size:.92rem;
+  }
+  .foot-bottom a{font-weight:700;color:#fff;padding:6px 2px}
+
+  /* ---------- WhatsApp flutuante ---------- */
+  .wa-float{
+    position:fixed;right:18px;z-index:55;
+    bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background:var(--wa);color:#fff;font-weight:800;font-size:1rem;
+    display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:999px;min-height:54px;
+    box-shadow:0 16px 36px rgba(0,0,0,.45);transition:transform .2s ease,background .2s ease;
+  }
+  .wa-float:hover{transform:translateY(-3px);background:#178a44}
+  .wa-float svg{width:22px;height:22px;fill:#fff;flex:none}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{
+    position:fixed;inset:0;z-index:80;background:rgba(5,5,7,.94);backdrop-filter:blur(8px);
+    display:none;flex-direction:column;padding:22px;
+    padding-bottom:calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  .lightbox.open{display:flex}
+  .lb-top{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff;margin-bottom:16px}
+  .lb-count{font-family:var(--mono);font-size:.85rem;letter-spacing:.14em;color:var(--mut-dark)}
+  .lb-close{
+    background:transparent;border:2px solid #3c3c45;color:#fff;border-radius:999px;
+    padding:11px 22px;font-weight:800;min-height:46px;
+  }
+  .lb-close:hover{border-color:#fff}
+  .lb-stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
+  .lb-stage img{max-width:min(1100px,100%);max-height:100%;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .lb-nav{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+    width:54px;height:54px;border-radius:50%;border:2px solid #3c3c45;background:rgba(11,11,13,.55);color:#fff;
+    font-size:1.5rem;display:grid;place-items:center;transition:background .2s ease,border-color .2s ease;
+  }
+  .lb-nav:hover{background:var(--red);border-color:var(--red)}
+  #lbPrev{left:4px}
+  #lbNext{right:4px}
+  .lb-bottom{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+    color:#fff;margin-top:18px;
+  }
+  .lb-cap .cat{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#ffb3b8;display:block;margin-bottom:4px}
+  .lb-cap .name{font-family:var(--display);text-transform:uppercase;font-size:clamp(1.3rem,3vw,2rem);line-height:1.05}
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width:1020px){
+    .hero-grid{grid-template-columns:1fr;padding-bottom:72px}
+    .hero-media{max-width:680px}
+    .badge-spin{left:auto;right:14px;bottom:-34px}
+    .sobre-grid,.contacto-grid{grid-template-columns:1fr}
+    .works-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:210px}
+    .work-cta{grid-column:span 2}
+    .process{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .process div:nth-child(2){border-right:0}
+    .process div:nth-child(1),.process div:nth-child(2){border-bottom:1px solid var(--line-dark)}
+    .serv-row{grid-template-columns:64px minmax(0,1fr) 52px}
+    .serv-row p{grid-column:2}
+    .serv-arrow{grid-row:1;grid-column:3;width:48px;height:48px}
+  }
+  @media (max-width:720px){
+    .main-nav{
+      display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
+      background:rgba(11,11,13,.97);border-bottom:1px solid var(--line-dark);padding:10px 20px 18px;
+    }
+    .main-nav.open{display:flex}
+    .main-nav a{padding:14px 4px;border-bottom:1px solid var(--line-dark);font-size:1.05rem;color:#fff}
+    .main-nav a:last-child{border-bottom:0}
+    .menu-btn{display:inline-flex;align-items:center}
+    .btn-head{display:none}
+    .header-in{gap:14px;padding-block:13px}
+    .logo{font-size:1.18rem;gap:9px}
+    .logo .mark{width:32px;height:32px;font-size:1rem}
+    .logo small{letter-spacing:.18em;font-size:.52rem}
+    .menu-btn{padding:9px 16px}
+    .hero{padding-top:112px}
+    .hero-tag{font-size:.68rem;letter-spacing:.08em;padding:8px 13px}
+    .hero h1{font-size:clamp(2.7rem,12.8vw,4.2rem)}
+    .hero-ctas .btn{flex:1}
+    .badge-spin{width:104px;height:104px;bottom:-26px}
+    .works-grid{grid-auto-rows:158px;gap:10px}
+    .work .cap{padding:12px}
+    .work .cap .name{font-size:.88rem}
+    .work .num{top:10px;left:10px;font-size:.68rem;padding:4px 8px}
+    .work .plus{display:none}
+    .stats-row{gap:16px}
+    .serv-row{grid-template-columns:52px minmax(0,1fr) 46px;padding:26px 8px}
+    .serv-row p{grid-column:1/-1}
+    .process div{padding:22px 18px}
+    .process h4{font-size:1.2rem}
+    .quote-card{box-shadow:12px 12px 0 rgba(0,0,0,.28)}
+    .q-actions .btn{flex:1}
+    .lb-nav{width:46px;height:46px}
+    .lb-stage{gap:8px}
+    .wa-float{right:14px;padding:15px 20px}
+    .foot-bottom{padding-bottom:104px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .marquee-track,.badge-spin svg{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+    .work img,.btn,.filter-btn,.chip{transition:none}
+  }
+
+  /* ---------- Identidade: logótipo oficial + pato ---------- */
+  .logo img{height:46px;width:auto;display:block;transition:transform .25s ease}
+  .logo:hover img{transform:skewX(-5deg)}
+  .foot-top .logo img{height:56px}
+  /* títulos inclinados a ecoar o lettering do logótipo */
+  .hero h1,h2.sec-title,.serv-row h3,.work-cta b,.quote-card h3,.process h4{
+    transform:skewX(-5deg);transform-origin:left center;
+  }
+  .foot-giant{transform:translateY(12%) skewX(-5deg)}
+  .foot-giant img{
+    display:inline-block;height:.84em;width:auto;vertical-align:-.1em;margin:0 .03em;
+  }
+  /* autocolante com o logótipo sobre a imagem do hero (desregisto de impressão) */
+  .hero-logo{
+    position:absolute;left:-14px;bottom:30px;z-index:3;width:min(330px,66vw);
+    background:#000;padding:16px 20px 12px;transform:rotate(-2.5deg);
+    box-shadow:10px 10px 0 var(--red);
+  }
+  .hero-media .hero-logo img,.hero-media .badge-spin img{
+    aspect-ratio:auto;object-fit:contain;clip-path:none;
+  }
+  .hero-logo img{width:100%;height:auto;position:relative}
+  .hero-logo .ghost{
+    position:absolute;top:16px;left:20px;width:calc(100% - 40px);
+    transform:translate(4px,3px);opacity:.9;
+  }
+  .badge-spin{left:auto;right:-30px}
+  .badge-spin .core img{width:64px;height:auto}
+  /* pato como separador do marquee */
+  .marquee-track span img{
+    display:inline-block;height:.95em;width:auto;vertical-align:-.14em;margin:0 .15em 0 .55em;
+  }
+  /* marcas de água do pato */
+  .duck-wm{position:absolute;pointer-events:none;user-select:none;z-index:0}
+  .trabalhos{overflow:hidden}
+  .trabalhos .wrap,.servicos .wrap{position:relative;z-index:1}
+  .trabalhos .duck-wm{right:-64px;top:26px;width:min(440px,58vw);opacity:.07;transform:rotate(8deg)}
+  .servicos{overflow:hidden}
+  .servicos .duck-wm{right:-76px;top:36px;width:min(540px,62vw);opacity:.15;transform:rotate(6deg)}
+  .contacto .duck-wm{right:-72px;bottom:-64px;width:min(520px,64vw);opacity:.16;transform:rotate(-7deg)}
+  .contacto-grid{z-index:1}
+  /* autocolante do pato no Sobre */
+  .sobre-media .duck-sticker{
+    position:absolute;left:-28px;bottom:-32px;z-index:2;width:122px;height:122px;
+    background:var(--ink);border-radius:50%;display:grid;place-items:center;
+    transform:rotate(-8deg);box-shadow:0 16px 34px rgba(11,11,13,.35);
+  }
+  .sobre-media .duck-sticker img{width:86px;height:auto}
+  @media (max-width:1020px){
+    .badge-spin{right:14px}
+  }
+  @media (max-width:720px){
+    .logo img{height:38px}
+    .foot-top .logo img{height:46px}
+    .hero-logo{left:-6px;bottom:22px;width:min(272px,68vw);padding:12px 16px 9px;box-shadow:7px 7px 0 var(--red)}
+    .hero-logo .ghost{top:12px;left:16px;width:calc(100% - 32px)}
+    .badge-spin .core img{width:52px}
+    .sobre-media .duck-sticker{left:-10px;bottom:-24px;width:98px;height:98px}
+    .sobre-media .duck-sticker img{width:68px}
+  }
+
+  /* ---------- Experiência telemóvel (só ≤720px; o PC fica como está) ---------- */
+  .mobile-bar,.m-quick,.head-call,.main-nav a.nav-wa{display:none}
+  @media (max-width:720px){
+    body{padding-bottom:calc(98px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+    .wrap{padding-inline:18px}
+    section[id]{scroll-margin-top:70px}
+    a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    a,button,input,textarea{scroll-margin-bottom:116px}
+    .section-pad{padding-block:58px}
+    h2.sec-title{font-size:clamp(2.35rem,11.5vw,3.3rem)}
+    .sec-sub{font-size:1.02rem}
+
+    /* cabeçalho compacto: logótipo + ligar + menu */
+    .header-in{padding-block:11px;gap:10px}
+    .logo img{height:34px}
+    .head-call{
+      display:grid;place-items:center;margin-left:auto;width:46px;height:46px;flex:none;
+      border:2px solid #3c3c45;border-radius:50%;color:#fff;
+    }
+    .head-call svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .head-call:active{background:var(--red);border-color:var(--red)}
+    .menu-btn{margin-left:0;min-height:46px;padding:10px 18px}
+    .site-header:has(.main-nav.open){background:rgba(11,11,13,.97);border-bottom-color:var(--line-dark)}
+    .main-nav{padding:4px 18px 20px}
+    .main-nav a{
+      font-family:var(--display);text-transform:uppercase;font-size:1.55rem;letter-spacing:.03em;
+      padding:16px 2px;min-height:58px;
+    }
+    .main-nav a::after{display:none}
+    .main-nav a.nav-wa{
+      display:flex;justify-content:center;align-items:center;margin-top:16px;border-bottom:0;
+      background:var(--wa);border-radius:999px;min-height:56px;
+      font-family:var(--body);font-weight:800;font-size:1.05rem;text-transform:none;letter-spacing:0;
+    }
+
+    /* hero vertical */
+    .hero{padding-top:88px}
+    .hero-grid{grid-template-columns:minmax(0,1fr);gap:44px;padding-bottom:64px}
+    .sobre-grid,.contacto-grid{grid-template-columns:minmax(0,1fr)}
+    .hero-tag{margin-bottom:16px}
+    .hero h1{font-size:clamp(2.75rem,13.6vw,4.1rem);line-height:.92}
+    .hero h1 .outline{-webkit-text-stroke-width:2px}
+    .hero p.lead{font-size:1.04rem;margin:18px 0 20px}
+    .hero-ctas{flex-direction:column;gap:10px}
+    .hero-ctas .btn{width:100%;min-height:56px;font-size:1.05rem}
+    .m-quick{display:block;margin-top:20px}
+    .m-quick p{
+      font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
+      color:var(--mut-dark);margin-bottom:12px;font-weight:600;
+    }
+    .m-quick .row{display:flex;flex-wrap:wrap;gap:8px}
+    .m-chip{
+      flex:1 1 44%;text-align:center;
+      background:rgba(255,255,255,.04);border:2px solid #3c3c45;color:#fff;border-radius:999px;
+      padding:11px 10px;font-weight:700;font-size:.92rem;min-height:48px;white-space:nowrap;
+    }
+    .m-chip:active{background:var(--red);border-color:var(--red)}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px;padding-top:22px}
+    .hero-stats div b{font-size:1.6rem}
+    .hero-stats div small{font-size:.6rem;letter-spacing:.07em;line-height:1.45}
+    .hero-media img{aspect-ratio:4/3.55}
+    .badge-spin{width:96px;height:96px;right:10px;bottom:-24px}
+    .marquee{padding:11px 0}
+    .marquee-zone{padding-bottom:26px}
+
+    /* trabalhos: filtros grandes e cartões altos */
+    .filters{gap:8px;margin:34px 0 12px}
+    .filter-btn{flex:1 1 auto;min-height:50px;padding:12px 14px;font-size:.93rem;white-space:nowrap}
+    .works-grid{grid-auto-rows:176px;gap:12px}
+    .work .cap{padding:14px}
+    .work .cap .name{font-size:.97rem}
+    .work .cap .cat{font-size:.62rem}
+    .work-cta{padding:26px 22px}
+    .work-cta a{min-height:52px;padding:14px 26px}
+
+    /* serviços: linhas de toque generosas */
+    .serv-list{margin-top:40px}
+    .serv-row{grid-template-columns:46px minmax(0,1fr) 46px;padding:24px 6px;gap:12px}
+    .serv-row:active::before{transform:scaleY(1)}
+    .serv-num{font-size:1.65rem}
+    .serv-row h3{font-size:1.55rem}
+    .serv-row p{font-size:.97rem}
+    .serv-arrow{width:44px;height:44px;font-size:1.2rem}
+    .process{margin-top:48px}
+    .process div{padding:20px 16px}
+    .process p{font-size:.88rem}
+
+    /* sobre */
+    .sobre-grid{gap:52px}
+    .sobre p{font-size:1.03rem}
+    .stats-row{margin-top:38px;padding-top:24px}
+    .stats-row b{font-size:2.05rem}
+    .stats-row small{font-size:.62rem}
+
+    /* contacto e formulário */
+    .contacto h2.sec-title{font-size:clamp(2.7rem,13.5vw,3.8rem)}
+    .contacto .lead{font-size:1.05rem}
+    .direct{margin-top:36px}
+    .direct a{min-height:72px;padding:18px 2px;font-size:1.18rem}
+    .direct a:active{background:rgba(0,0,0,.14);padding-left:10px}
+    .quote-card{padding:24px 20px}
+    .chip{flex:1 1 auto;min-height:50px;padding:12px 16px}
+    .q-field input,.q-field textarea{font-size:16px;padding:16px}
+    .q-actions{flex-direction:column;gap:12px}
+    .q-actions .btn{width:100%;min-height:58px;font-size:1.04rem}
+
+    /* rodapé */
+    footer{padding-top:48px}
+    .foot-top{flex-direction:column;align-items:flex-start;gap:20px;padding-bottom:34px}
+    .foot-links{gap:4px 22px}
+    .foot-links a{min-height:44px;padding:10px 2px}
+    .foot-giant{font-size:15vw}
+    .foot-bottom{padding:22px 0 30px;flex-direction:column;gap:8px}
+
+    /* lightbox */
+    .lightbox{padding:16px;padding-bottom:calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+    .lb-bottom{flex-direction:column;align-items:stretch;gap:14px}
+    .lb-bottom .btn{width:100%;min-height:56px}
+    .lb-nav{width:44px;height:44px}
+
+    /* barra inferior do polegar (substitui o botão flutuante) */
+    .wa-float{display:none}
+    .mobile-bar{
+      display:grid;grid-template-columns:1fr 1fr 1fr 1.5fr;gap:6px;
+      position:fixed;left:12px;right:12px;z-index:56;
+      bottom:calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      background:rgba(13,13,16,.93);backdrop-filter:blur(14px);
+      border:1px solid #33333c;border-radius:22px;padding:8px;
+      box-shadow:0 18px 44px rgba(0,0,0,.55);
+      transition:transform .3s ease;
+    }
+    .mobile-bar a{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+      min-height:58px;border-radius:15px;color:var(--mut-dark);
+      font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    }
+    .mobile-bar a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .mobile-bar a.active{color:#fff;background:rgba(227,6,19,.22)}
+    .mobile-bar a:active{background:rgba(255,255,255,.09)}
+    .mobile-bar a.bar-wa{
+      background:var(--wa);color:#fff;font-family:var(--body);font-weight:800;
+      font-size:.95rem;letter-spacing:0;text-transform:none;flex-direction:row;gap:7px;padding-inline:8px;white-space:nowrap;
+    }
+    .mobile-bar a.bar-wa svg{fill:#fff;stroke:none;width:21px;height:21px}
+    .mobile-bar a.bar-wa:active{background:#178a44}
+    body.form-focus .mobile-bar{transform:translateY(160%)}
+  }
+  @media (max-width:720px) and (prefers-reduced-motion:reduce){
+    .mobile-bar{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="header">
+  <div class="wrap header-in">
+    <a class="logo" href="#inicio" aria-label="Arte Vibe — início">
+      <img src="assets/logo-white.png" alt="Arte Vibe — Design &amp; Print" />
+    </a>
+    <a class="head-call" href="tel:+351962587710" aria-label="Ligar para a Arte Vibe: 962 587 710">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contacto">Contacto</a>
+      <a class="nav-wa" href="https://wa.me/351962587710?text=Ol%C3%A1%2C%20vim%20do%20site%20da%20Arte%20Vibe%20e%20queria%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </nav>
+    <a class="btn btn-red btn-head" href="#contacto">Pedir orçamento</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-tag"><i></i> Sintra · raio de 100 km · desde 2017</span>
+        <h1>A sua marca,<br /><span class="outline">impossível</span><br />de <span class="red">ignorar.</span></h1>
+        <p class="lead"><strong>Design, impressão e aplicação de vinil.</strong> Decoramos viaturas e frotas, lojas e montras, reclamos e sinalética — do design à produção e aplicação.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-red" href="https://wa.me/351962587710?text=Ol%C3%A1%2C%20vim%20do%20site%20da%20Arte%20Vibe%20e%20queria%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a class="btn btn-ghost" href="#trabalhos">Ver trabalhos ↓</a>
+        </div>
+        <div class="m-quick">
+          <p>O que precisa? Toque para pedir orçamento</p>
+          <div class="row">
+            <button class="m-chip" data-service="Decoração de viaturas e frotas">Viaturas e frotas</button>
+            <button class="m-chip" data-service="Lojas e montras">Lojas e montras</button>
+            <button class="m-chip" data-service="Reclamos luminosos e letras 3D">Reclamos e 3D</button>
+            <button class="m-chip" data-service="Impressão digital">Impressão digital</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div><b>2.5K<span>+</span></b><small>projetos concluídos</small></div>
+          <div><b>98<span>%</span></b><small>satisfação do cliente</small></div>
+          <div><b>100<span> km</span></b><small>raio de atuação</small></div>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <img src="assets/00.jpg" alt="Mascote da Arte Vibe: pato de óculos de sol e casaco de cabedal em vermelho e preto" fetchpriority="high" decoding="async" />
+        <div class="hero-logo">
+          <img class="ghost" src="assets/logo-red.png" alt="" aria-hidden="true" />
+          <img src="assets/logo-white.png" alt="Logótipo Arte Vibe — Design &amp; Print" />
+        </div>
+        <div class="badge-spin" aria-hidden="true">
+          <div class="disc"></div>
+          <svg viewBox="0 0 128 128">
+            <defs><path id="circ" d="M64,64 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+            <text><textPath href="#circ">DESIGN • PRINT • VINIL • ARTE VIBE • </textPath></text>
+          </svg>
+          <div class="core"><img src="assets/duck-white.png" alt="" aria-hidden="true" /></div>
+        </div>
+      </figure>
+    </div>
+    <div class="marquee-zone" aria-hidden="true">
+      <div class="marquee">
+        <div class="marquee-track" id="marqueeTrack">
+          <span>Viaturas e frotas <img src="assets/duck-white.png" alt="" aria-hidden="true" /></span><span>Lojas e montras <img src="assets/duck-white.png" alt="" aria-hidden="true" /></span><span>Reclamos luminosos <img src="assets/duck-white.png" alt="" aria-hidden="true" /></span><span>Letras 3D <img src="assets/duck-white.png" alt="" aria-hidden="true" /></span><span>Impressão digital <img src="assets/duck-white.png" alt="" aria-hidden="true" /></span><span>Design gráfico <img src="assets/duck-white.png" alt="" aria-hidden="true" /></span><span>Sinalética e placas <img src="assets/duck-white.png" alt="" aria-hidden="true" /></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRABALHOS -->
+  <section class="trabalhos section-pad" id="trabalhos">
+    <img class="duck-wm" src="assets/duck-black.png" alt="" aria-hidden="true" decoding="async" />
+    <div class="wrap">
+      <div class="trab-head">
+        <div>
+          <p class="sec-index">01 — Portfólio</p>
+          <h2 class="sec-title">Trabalhos reais,<br /><span class="red">clientes reais</span></h2>
+        </div>
+        <p class="sec-sub">Sem imagens de catálogo: isto é o que sai das nossas mãos — viaturas, lojas, stands e embarcações decoradas pela Arte Vibe. Toque num trabalho para ver em grande.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtrar trabalhos por categoria">
+        <button class="filter-btn" data-filter="todos" aria-pressed="true">Todos<span class="n">12</span></button>
+        <button class="filter-btn" data-filter="viaturas" aria-pressed="false">Viaturas<span class="n">5</span></button>
+        <button class="filter-btn" data-filter="lojas" aria-pressed="false">Lojas e montras<span class="n">3</span></button>
+        <button class="filter-btn" data-filter="stands" aria-pressed="false">Stands<span class="n">4</span></button>
+        <button class="filter-btn" data-filter="embarcacoes" aria-pressed="false">Embarcações<span class="n">1</span></button>
+      </div>
+      <p class="works-count" id="worksCount" aria-live="polite">A mostrar 12 trabalhos</p>
+
+      <div class="works-grid" id="worksGrid">
+        <button class="work w2 h2" data-cat="viaturas" data-name="Viatura comercial — Lisboa e Amorim" data-catlabel="Viaturas e frotas">
+          <img src="assets/01.jpg" alt="Decoração integral de viatura comercial Lisboa e Amorim" decoding="async" />
+          <span class="num">01</span><span class="plus" aria-hidden="true">+</span>
+          <span class="cap"><span class="cat">Viaturas e frotas</span><span class="name">Viatura comercial — Lisboa e Amorim</span></span>
+        </button>
+        <button class="work w2" data-cat="stands" data-name="Stand Tektónica — Sodeca" data-catlabel="Stands">
+          <img src="assets/02.jpg" alt="Stand personalizado na Tektónica para a Sodeca" decoding="async" />
+          <span class="num">02</span><span class="plus" aria-hidden="true">+</span>
+          <span class="cap"><span class="cat">Stands</span><span class="name">Stand Tektónica — Sodeca</span></span>
+        </button>
+        <button class="work w2" data-cat="viaturas" data-name="Carrinha com mudança de cor — Rui Silvina" data-catlabel="Viaturas e frotas">
+          <img src="assets/03.jpg" alt="Decoração integral de carrinha comercial com mudança de cor" decoding="async" />
+          <span class="num">03</span><span class="plus" aria-hidden="true">+</span>
+          <span class="cap"><span class="cat">Viaturas e frotas</span><span class="name">Carrinha com mudança de cor — Rui Silvina</span></span>
+        </button>
+        <button class="work" data-cat="stands" data-name="Stand Tektónica — RAR Imobiliária" data-catlabel="Stands">
+          <img src="assets/04.jpg" alt="Stand personalizado na Tektónica para a RAR Imobiliária" decoding="async" />
+          <span class="num">04</span><span class="plus" aria-hidden="true">+</span>
+          <span class="cap"><span class="cat">Stands</span><span class="name">Stand Tektónica — RAR Imobiliária</span></span>
+        </button>
+        <button class="work" data-cat="viaturas" data-name="Carrinha em vinil — Lisboa e Amorim" data-catlabel="Viaturas e frotas">
+          <img src="assets/05.jpg" alt="Decoração integral de carrinha comercial em vinil Lisboa e Amorim" decoding="async" />
+          <span class="num">05</span><span class="plus" aria-hidden="true">+</span>
+          <span class="cap"><span class="cat">Viaturas e frotas</span><span class="name">Carrinha em vinil — Lisboa e Amorim</span></span>
+        </button>
+        <button class="work w2" data-cat="embarcacoes" data-name="Embarcações — Piratas G25" data-catlabel="Embarcações">
+          <img src="assets/06.jpg" alt="Decoração de embarcações Piratas G25" decoding="async" />
+          <span class="num">06</span><span class="plus" aria-hidden="true">+</span>
+          <span class="cap"><span class="cat">Embarcações</span><span class="name">Embarcações — Piratas G25</span></span>
+        </button>
+        <button class="work" data-cat="lojas" data-name="Loja — PC Sintra" data-catlabel="Lojas e montras">
+          <img src="assets/07.jpg" alt="Comunicação visual para a loja PC Sintra" decoding="async" />
+          <span class="num">07</span><span class="plus" aria-hidden="true">+</span>
+          <span class="cap"><span class="cat">Lojas e montras</span><span class="name">Loja — PC Sintra</span></span>
+        </button>
+        <button class="work" data-cat="lojas" data-name="Loja e montras — Looks Beauty" data-catlabel="Lojas e montras">
+          <img src="assets/08.jpg" alt="Decoração de loja e montras Looks Beauty" decoding="async" />
+          <span class="num">08</span><span class="plus" aria-hidden="true">+</span>
+          <span class="cap"><span class="cat">Lojas e montras</span><span class="name">Loja e montras — Looks Beauty</span></span>
+        </button>
+        <button class="work h2" data-cat="lojas viaturas" data-name="Loja e viaturas — Vanity Formula" data-catlabel="Lojas e viaturas">
+          <img src="assets/09.jpg" alt="Decoração de loja e viaturas comerciais Vanity Formula" decoding="async" />
+          <span class="num">09</span><span class="plus" aria-hidden="true">+</span>
+          <span class="cap"><span class="cat">Lojas e viaturas</span><span class="name">Loja e viaturas — Vanity Formula</span></span>
+        </button>
+        <button class="work h2" data-cat="viaturas" data-name="Tesla em vinil — Chef Privado" data-catlabel="Viaturas e frotas">
+          <img src="assets/10.jpg" alt="Decoração de Tesla em vinil" decoding="async" />
+          <span class="num">10</span><span class="plus" aria-hidden="true">+</span>
+          <span class="cap"><span class="cat">Viaturas e frotas</span><span class="name">Tesla em vinil — Chef Privado</span></span>
+        </button>
+        <button class="work w2" data-cat="stands" data-name="Stand SIAB — Macrofrio" data-catlabel="Stands">
+          <img src="assets/11.jpg" alt="Stand personalizado na SIAB para a Macrofrio" decoding="async" />
+          <span class="num">11</span><span class="plus" aria-hidden="true">+</span>
+          <span class="cap"><span class="cat">Stands</span><span class="name">Stand SIAB — Macrofrio</span></span>
+        </button>
+        <button class="work" data-cat="stands" data-name="Stand SIAB — Lusiteca" data-catlabel="Stands">
+          <img src="assets/12.jpg" alt="Stand personalizado na SIAB para a Lusiteca" decoding="async" />
+          <span class="num">12</span><span class="plus" aria-hidden="true">+</span>
+          <span class="cap"><span class="cat">Stands</span><span class="name">Stand SIAB — Lusiteca</span></span>
+        </button>
+        <div class="work-cta" id="workCta">
+          <b>O próximo trabalho pode ser o seu</b>
+          <span>Viatura, loja, stand ou embarcação — peça orçamento sem compromisso.</span>
+          <a href="#contacto">Pedir orçamento →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="servicos section-pad" id="servicos">
+    <img class="duck-wm" src="assets/duck-red.png" alt="" aria-hidden="true" decoding="async" />
+    <div class="wrap">
+      <div>
+        <p class="sec-index">02 — Serviços</p>
+        <h2 class="sec-title">O que <span class="outline">fazemos</span></h2>
+        <p class="sec-sub">Tudo para publicidade, da criação à manutenção.</p>
+      </div>
+
+      <div class="serv-list">
+        <button class="serv-row" data-service="Decoração de viaturas e frotas">
+          <span class="serv-num">01</span>
+          <h3>Decoração de viaturas e frotas</h3>
+          <p>Design, produção e aplicação de vinil em carros, carrinhas e frotas. Cada viatura passa a ser publicidade em movimento, todos os dias.</p>
+          <span class="serv-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="serv-row" data-service="Lojas e montras">
+          <span class="serv-num">02</span>
+          <h3>Lojas e montras</h3>
+          <p>Vinil, montras, placas e decoração personalizada para a sua loja ser vista de longe e atrair mais clientes.</p>
+          <span class="serv-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="serv-row" data-service="Reclamos luminosos e letras 3D">
+          <span class="serv-num">03</span>
+          <h3>Reclamos luminosos e letras 3D</h3>
+          <p>Fabricamos e instalamos reclamos, letras em volume e sinalética que destacam o seu negócio de dia e de noite.</p>
+          <span class="serv-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="serv-row" data-service="Impressão digital">
+          <span class="serv-num">04</span>
+          <h3>Impressão digital</h3>
+          <p>Pequeno e grande formato em vinil, lona, PVC e papel, com qualidade e durabilidade.</p>
+          <span class="serv-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="serv-row" data-service="Design gráfico">
+          <span class="serv-num">05</span>
+          <h3>Design gráfico</h3>
+          <p>Identidades visuais, logótipos e materiais gráficos com personalidade para a sua marca.</p>
+          <span class="serv-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="serv-row" data-service="Sinalética e placas">
+          <span class="serv-num">06</span>
+          <h3>Sinalética e placas</h3>
+          <p>Placas e sistemas de orientação para empresas, escritórios e espaços comerciais.</p>
+          <span class="serv-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <p class="serv-hint">Toque num serviço para começar o pedido de orçamento →</p>
+
+      <div class="process" aria-label="Como trabalhamos">
+        <div><b>Passo 01</b><h4>Design</h4><p>Criamos a imagem da sua marca, à medida do suporte.</p></div>
+        <div><b>Passo 02</b><h4>Produção</h4><p>Impressão e fabrico em vinil, lona, PVC e papel.</p></div>
+        <div><b>Passo 03</b><h4>Aplicação</h4><p>Aplicamos e instalamos, em Sintra e num raio de 100 km.</p></div>
+        <div><b>Passo 04</b><h4>Manutenção</h4><p>Da criação à manutenção, tratamos de tudo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="sobre section-pad" id="sobre">
+    <div class="wrap sobre-grid">
+      <figure class="sobre-media">
+        <span class="stamp">Desde <span>2017</span></span>
+        <img src="assets/13.jpg" alt="Produção e aplicação na Arte Vibe: impressora de grande formato e mesa de trabalho" decoding="async" />
+        <span class="duck-sticker"><img src="assets/duck-white.png" alt="" aria-hidden="true" decoding="async" /></span>
+      </figure>
+      <div>
+        <p class="sec-index">03 — Sobre</p>
+        <h2 class="sec-title">A criar identidade <span class="red">desde 2017</span></h2>
+        <p>A Arte Vibe é uma empresa de <strong>publicidade e comunicação visual</strong> especializada em decoração de viaturas, sinalética, reclamos, branding e impressão em grande formato.</p>
+        <p>Este projeto nasceu da paixão pelo trabalho bem feito e da fé que nos guia todos os dias. Com gratidão a Deus, à nossa família, aos amigos e aos clientes que confiam em nós, continuamos a crescer e a dar vida a cada projeto.</p>
+        <div class="stats-row">
+          <div><b data-count="2.5" data-decimals="1" data-suffix="K+">2.5K+</b><small>projetos concluídos</small></div>
+          <div><b data-count="98" data-suffix="%">98%</b><small>satisfação do cliente</small></div>
+          <div><b data-count="100" data-suffix=" km">100 km</b><small>raio de atuação desde Sintra</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contacto section-pad" id="contacto">
+    <img class="duck-wm" src="assets/duck-white.png" alt="" aria-hidden="true" decoding="async" />
+    <div class="wrap contacto-grid">
+      <div>
+        <p class="sec-index">04 — Contacto</p>
+        <h2 class="sec-title">Vamos dar<br />vida à sua<br /><span class="ink">marca?</span></h2>
+        <p class="lead">Peça orçamento sem compromisso. Respondemos depressa.</p>
+        <div class="direct">
+          <a href="https://wa.me/351962587710?text=Ol%C3%A1%2C%20vim%20do%20site%20da%20Arte%20Vibe%20e%20queria%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+            <span><small>WhatsApp</small>962 587 710</span><span class="arr" aria-hidden="true">→</span>
+          </a>
+          <a href="mailto:artevibe@outlook.pt">
+            <span><small>Email</small>artevibe@outlook.pt</span><span class="arr" aria-hidden="true">→</span>
+          </a>
+          <a href="https://www.instagram.com/arte_vibe_print/" target="_blank" rel="noopener">
+            <span><small>Instagram</small>@arte_vibe_print</span><span class="arr" aria-hidden="true">→</span>
+          </a>
+          <a href="tel:+351962587710">
+            <span><small>Telefone · Sintra, Portugal</small>+351 962 587 710</span><span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="quote-card" id="quoteCard">
+        <h3>Pedir orçamento</h3>
+        <p class="q-sub">Escolha o tipo de trabalho, conte-nos a ideia e envie — a mensagem fica pronta no WhatsApp ou no email.</p>
+
+        <span class="q-label" id="chipsLabel">Tipo de trabalho</span>
+        <div class="chips" role="group" aria-labelledby="chipsLabel" id="serviceChips">
+          <button class="chip" data-service="Decoração de viaturas e frotas" aria-pressed="true">Viaturas e frotas</button>
+          <button class="chip" data-service="Lojas e montras" aria-pressed="false">Lojas e montras</button>
+          <button class="chip" data-service="Reclamos luminosos e letras 3D" aria-pressed="false">Reclamos e letras 3D</button>
+          <button class="chip" data-service="Impressão digital" aria-pressed="false">Impressão digital</button>
+          <button class="chip" data-service="Design gráfico" aria-pressed="false">Design gráfico</button>
+          <button class="chip" data-service="Sinalética e placas" aria-pressed="false">Sinalética e placas</button>
+          <button class="chip" data-service="Outro trabalho" aria-pressed="false">Outro</button>
+        </div>
+
+        <div class="q-field">
+          <label class="q-label" for="qName">O seu nome / empresa</label>
+          <input id="qName" type="text" autocomplete="name" placeholder="Ex.: Transportes Silva" />
+        </div>
+        <div class="q-field">
+          <label class="q-label" for="qDesc">O que precisa?</label>
+          <textarea id="qDesc" placeholder="Ex.: Decorar uma carrinha com o logótipo e os contactos da empresa."></textarea>
+        </div>
+
+        <div class="q-preview" id="qPreview" aria-live="polite"></div>
+
+        <div class="q-actions">
+          <a class="btn btn-wa" id="qWhats" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+          <a class="btn btn-outline-ink" id="qEmail" href="#">Enviar por email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="logo" href="#inicio" aria-label="Arte Vibe — voltar ao início">
+        <img src="assets/logo-white.png" alt="Arte Vibe — Design &amp; Print" loading="lazy" decoding="async" />
+      </a>
+      <nav class="foot-links" aria-label="Ligações do rodapé">
+        <a href="#trabalhos">Trabalhos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contacto">Contacto</a>
+        <a href="https://www.instagram.com/arte_vibe_print/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <div class="foot-giant" aria-hidden="true">ARTE<img src="assets/duck-red.png" alt="" /><span>VIBE</span></div>
+    <div class="foot-bottom">
+      <span>© <span id="ano">2026</span> Arte Vibe · Sintra, Portugal</span>
+      <span><a href="https://www.instagram.com/arte_vibe_print/" target="_blank" rel="noopener">@arte_vibe_print</a> · <a href="tel:+351962587710">962 587 710</a> · <a href="mailto:artevibe@outlook.pt">artevibe@outlook.pt</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/351962587710?text=Ol%C3%A1%2C%20vim%20do%20site%20da%20Arte%20Vibe%20e%20queria%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar com a Arte Vibe no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.47 1.33 4.98L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.47 0 9.93-4.45 9.93-9.93C21.98 6.45 17.52 2 12.04 2"/></svg>
+  WhatsApp
+</a>
+
+<nav class="mobile-bar" aria-label="Ações rápidas">
+  <a href="#trabalhos" data-sec="trabalhos">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+    Trabalhos
+  </a>
+  <a href="#servicos" data-sec="servicos">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    Serviços
+  </a>
+  <a href="tel:+351962587710">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Ligar
+  </a>
+  <a class="bar-wa" href="https://wa.me/351962587710?text=Ol%C3%A1%2C%20vim%20do%20site%20da%20Arte%20Vibe%20e%20queria%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar com a Arte Vibe no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.47 1.33 4.98L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.47 0 9.93-4.45 9.93-9.93C21.98 6.45 17.52 2 12.04 2"/></svg>
+    WhatsApp
+  </a>
+</nav>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Trabalho em grande">
+  <div class="lb-top">
+    <span class="lb-count" id="lbCount">1 / 12</span>
+    <button class="lb-close" id="lbClose">Fechar ✕</button>
+  </div>
+  <div class="lb-stage">
+    <button class="lb-nav" id="lbPrev" aria-label="Trabalho anterior">←</button>
+    <img id="lbImg" src="assets/01.jpg" alt="" />
+    <button class="lb-nav" id="lbNext" aria-label="Trabalho seguinte">→</button>
+  </div>
+  <div class="lb-bottom">
+    <div class="lb-cap">
+      <span class="cat" id="lbCat"></span>
+      <span class="name" id="lbName"></span>
+    </div>
+    <a class="btn btn-red" id="lbWhats" href="#" target="_blank" rel="noopener">Quero algo assim</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var WA = "351962587710";
+  document.getElementById("ano").textContent = new Date().getFullYear();
+
+  /* Header ao fazer scroll */
+  var header = document.getElementById("header");
+  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 24); }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* Menu móvel */
+  var menuBtn = document.getElementById("menuBtn");
+  var mainNav = document.getElementById("mainNav");
+  menuBtn.addEventListener("click", function(){
+    var open = mainNav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.textContent = open ? "Fechar" : "Menu";
+  });
+  mainNav.addEventListener("click", function(e){
+    if(e.target.tagName === "A"){
+      mainNav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded","false");
+      menuBtn.textContent = "Menu";
+    }
+  });
+
+  /* Marquee: duplicar para loop contínuo */
+  var track = document.getElementById("marqueeTrack");
+  track.innerHTML += track.innerHTML;
+
+  /* Revelar ao entrar no ecrã */
+  var revealEls = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold:.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* Contadores */
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    var suffix = el.getAttribute("data-suffix") || "";
+    var start = null, dur = 1300;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(decimals) + suffix;
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll("[data-count]");
+  if("IntersectionObserver" in window){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ animateCount(en.target); cio.unobserve(en.target); }
+      });
+    }, {threshold:.5});
+    counters.forEach(function(el){ cio.observe(el); });
+  } else {
+    counters.forEach(animateCount);
+  }
+
+  /* Filtros da galeria */
+  var works = Array.prototype.slice.call(document.querySelectorAll(".work"));
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  var worksCount = document.getElementById("worksCount");
+  var workCta = document.getElementById("workCta");
+  var visibleWorks = works.slice();
+
+  function applyFilter(cat){
+    visibleWorks = [];
+    works.forEach(function(w){
+      var cats = w.getAttribute("data-cat").split(" ");
+      var show = (cat === "todos" || cats.indexOf(cat) !== -1);
+      w.classList.toggle("hide", !show);
+      if(show) visibleWorks.push(w);
+    });
+    workCta.style.display = (cat === "todos") ? "" : "none";
+    worksCount.textContent = "A mostrar " + visibleWorks.length + (visibleWorks.length === 1 ? " trabalho" : " trabalhos");
+  }
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      applyFilter(btn.getAttribute("data-filter"));
+    });
+  });
+
+  /* Lightbox */
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbCat = document.getElementById("lbCat");
+  var lbName = document.getElementById("lbName");
+  var lbCount = document.getElementById("lbCount");
+  var lbWhats = document.getElementById("lbWhats");
+  var lbIndex = 0, lastFocus = null;
+
+  function showLb(i){
+    lbIndex = (i + visibleWorks.length) % visibleWorks.length;
+    var w = visibleWorks[lbIndex];
+    var img = w.querySelector("img");
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbCat.textContent = w.getAttribute("data-catlabel");
+    lbName.textContent = w.getAttribute("data-name");
+    lbCount.textContent = (lbIndex + 1) + " / " + visibleWorks.length;
+    var msg = "Olá, vim do site da Arte Vibe e queria pedir um orçamento para um trabalho como este: " + w.getAttribute("data-name") + ".";
+    lbWhats.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+  }
+  function openLb(work){
+    lastFocus = work;
+    showLb(visibleWorks.indexOf(work));
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("lbClose").focus();
+  }
+  function closeLb(){
+    lb.classList.remove("open");
+    document.body.style.overflow = "";
+    if(lastFocus) lastFocus.focus();
+  }
+  works.forEach(function(w){
+    w.addEventListener("click", function(){ openLb(w); });
+  });
+  document.getElementById("lbClose").addEventListener("click", closeLb);
+  document.getElementById("lbPrev").addEventListener("click", function(){ showLb(lbIndex - 1); });
+  document.getElementById("lbNext").addEventListener("click", function(){ showLb(lbIndex + 1); });
+  lb.addEventListener("click", function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function(e){
+    if(!lb.classList.contains("open")) return;
+    if(e.key === "Escape") closeLb();
+    if(e.key === "ArrowLeft") showLb(lbIndex - 1);
+    if(e.key === "ArrowRight") showLb(lbIndex + 1);
+  });
+  var touchX = null;
+  lb.addEventListener("touchstart", function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});
+  lb.addEventListener("touchend", function(e){
+    if(touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if(Math.abs(dx) > 48) showLb(lbIndex + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, {passive:true});
+
+  /* Construtor de pedido de orçamento */
+  var chips = document.querySelectorAll("#serviceChips .chip");
+  var qName = document.getElementById("qName");
+  var qDesc = document.getElementById("qDesc");
+  var qPreview = document.getElementById("qPreview");
+  var qWhats = document.getElementById("qWhats");
+  var qEmail = document.getElementById("qEmail");
+  var selectedService = "Decoração de viaturas e frotas";
+
+  function buildMessage(){
+    var lines = ["Olá, vim do site da Arte Vibe e queria pedir um orçamento."];
+    lines.push("Tipo de trabalho: " + selectedService + ".");
+    var desc = qDesc.value.trim();
+    if(desc) lines.push(desc);
+    var name = qName.value.trim();
+    if(name) lines.push("— " + name);
+    return lines.join("\n");
+  }
+  function refreshQuote(){
+    var msg = buildMessage();
+    qPreview.textContent = msg;
+    qWhats.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+    qEmail.href = "mailto:artevibe@outlook.pt?subject=" +
+      encodeURIComponent("Pedido de orçamento — " + selectedService) +
+      "&body=" + encodeURIComponent(msg);
+  }
+  function selectService(service){
+    selectedService = service;
+    chips.forEach(function(c){
+      c.setAttribute("aria-pressed", c.getAttribute("data-service") === service ? "true" : "false");
+    });
+    refreshQuote();
+  }
+  chips.forEach(function(c){
+    c.addEventListener("click", function(){ selectService(c.getAttribute("data-service")); });
+  });
+  qName.addEventListener("input", refreshQuote);
+  qDesc.addEventListener("input", refreshQuote);
+  refreshQuote();
+
+  /* Linhas de serviço e atalhos do telemóvel: selecionar e ir para o formulário */
+  document.querySelectorAll(".serv-row, .m-chip").forEach(function(row){
+    row.addEventListener("click", function(){
+      mainNav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded","false");
+      menuBtn.textContent = "Menu";
+      selectService(row.getAttribute("data-service"));
+      document.getElementById("contacto").scrollIntoView({behavior:"smooth"});
+    });
+  });
+
+  /* Barra inferior do telemóvel: destacar a secção visível */
+  var barLinks = document.querySelectorAll(".mobile-bar a[data-sec]");
+  if("IntersectionObserver" in window && barLinks.length){
+    var bio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          barLinks.forEach(function(a){
+            a.classList.toggle("active", a.getAttribute("data-sec") === en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:"-38% 0px -55% 0px"});
+    ["trabalhos","servicos"].forEach(function(id){
+      var s = document.getElementById(id);
+      if(s) bio.observe(s);
+    });
+  }
+
+  /* Esconder a barra inferior enquanto se escreve no formulário */
+  var quoteCard = document.getElementById("quoteCard");
+  quoteCard.addEventListener("focusin", function(e){
+    if(e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA"){
+      document.body.classList.add("form-focus");
+    }
+  });
+  quoteCard.addEventListener("focusout", function(){
+    document.body.classList.remove("form-focus");
+  });
+})();
+</script>
+</body>
+</html>
