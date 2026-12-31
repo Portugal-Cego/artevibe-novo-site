@@ -191,22 +191,8 @@
   .reveal.in{opacity:1;transform:none}
 
 
-  /* ---------- Galeria: mini-galerias 3D por trabalho ---------- */
-  .galeria{background:var(--paper);color:var(--ink)}
-  .gal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px;margin-top:40px;perspective:1100px}
-  .stack3d{position:relative;margin:0;cursor:pointer;transform-style:preserve-3d;transition:transform .45s ease}
-  .stack3d img{position:relative;z-index:3;width:100%;height:230px;object-fit:cover;display:block;border-radius:12px;box-shadow:0 18px 34px rgba(0,0,0,.28)}
-  .stack-layer{position:absolute;inset:0;border-radius:12px;background:#141414;z-index:1;transition:transform .45s ease}
-  .stack-layer.l2{transform:rotate(-4deg) translate(-8px,6px);background:#262626;z-index:2}
-  .stack-layer.l3{transform:rotate(3.5deg) translate(9px,4px);background:#3a3a3a;z-index:1}
-  .stack3d:hover,.stack3d:focus-visible{transform:rotateY(-11deg) rotateX(4deg) translateY(-6px)}
-  .stack3d:hover .l2{transform:rotate(-8deg) translate(-16px,10px)}
-  .stack3d:hover .l3{transform:rotate(7deg) translate(18px,8px)}
-  .stack3d figcaption{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:12px}
-  .stack3d .sname{font-weight:700;font-size:.98rem}
-  .stack3d .scount{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut-light);white-space:nowrap}
-  @media (max-width:900px){.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:720px){.gal-grid{grid-template-columns:1fr;gap:26px}.stack3d img{height:210px}}
+
+  .work .fotos-badge{position:absolute;top:12px;right:12px;z-index:4;background:rgba(5,5,7,.72);color:#fff;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
   /* ---------- Trabalhos ---------- */
   .trabalhos{background:var(--paper);color:var(--ink)}
   .trabalhos .sec-index{color:var(--mut-light)}
@@ -817,64 +803,64 @@
       <p class="works-count" id="worksCount" aria-live="polite">A mostrar 12 trabalhos</p>
 
       <div class="works-grid" id="worksGrid">
-        <button class="work w2 h2" data-cat="viaturas" data-name="Viatura comercial — Lisboa e Amorim" data-catlabel="Viaturas e frotas">
+        <button class="work w2 h2" data-cat="viaturas" data-name="Viatura comercial — Lisboa e Amorim" data-catlabel="Viaturas e frotas" data-photos="assets/01.jpg,assets/artevibe-eu/photo-1785162435073-rx94.jpeg,assets/artevibe-eu/photo-1785162435784-524k.jpeg,assets/artevibe-eu/photo-1785162436448-7hen.jpeg,assets/artevibe-eu/photo-1785160858411-rypn.jpeg" data-photocount="5">
           <img src="assets/01.jpg" alt="Decoração integral de viatura comercial Lisboa e Amorim" decoding="async" />
-          <span class="num">01</span><span class="plus" aria-hidden="true">+</span>
+          <span class="num">01</span><span class="plus" aria-hidden="true">+</span><span class="fotos-badge">5 fotos</span>
           <span class="cap"><span class="cat">Viaturas e frotas</span><span class="name">Viatura comercial — Lisboa e Amorim</span></span>
         </button>
-        <button class="work w2" data-cat="stands" data-name="Stand Tektónica — Sodeca" data-catlabel="Stands">
+        <button class="work w2" data-cat="stands" data-name="Stand Tektónica — Sodeca" data-catlabel="Stands" data-photos="assets/02.jpg,assets/artevibe-eu/photo-1785163352154-0ihh.jpeg,assets/artevibe-eu/photo-1785163352729-8u31.jpeg,assets/artevibe-eu/photo-1785163353100-7ka3.jpeg,assets/artevibe-eu/photo-1785161047412-cxa1.jpeg" data-photocount="5">
           <img src="assets/02.jpg" alt="Stand personalizado na Tektónica para a Sodeca" decoding="async" />
-          <span class="num">02</span><span class="plus" aria-hidden="true">+</span>
+          <span class="num">02</span><span class="plus" aria-hidden="true">+</span><span class="fotos-badge">5 fotos</span>
           <span class="cap"><span class="cat">Stands</span><span class="name">Stand Tektónica — Sodeca</span></span>
         </button>
-        <button class="work w2" data-cat="viaturas" data-name="Carrinha com mudança de cor — Rui Silvina" data-catlabel="Viaturas e frotas">
+        <button class="work w2" data-cat="viaturas" data-name="Carrinha com mudança de cor — Rui Silvina" data-catlabel="Viaturas e frotas" data-photos="assets/03.jpg,assets/artevibe-eu/photo-1785163654590-6awn.jpeg,assets/artevibe-eu/photo-1785163655063-ctqw.jpeg,assets/artevibe-eu/photo-1785163655526-vc7i.jpeg" data-photocount="4">
           <img src="assets/03.jpg" alt="Decoração integral de carrinha comercial com mudança de cor" decoding="async" />
-          <span class="num">03</span><span class="plus" aria-hidden="true">+</span>
+          <span class="num">03</span><span class="plus" aria-hidden="true">+</span><span class="fotos-badge">4 fotos</span>
           <span class="cap"><span class="cat">Viaturas e frotas</span><span class="name">Carrinha com mudança de cor — Rui Silvina</span></span>
         </button>
-        <button class="work" data-cat="stands" data-name="Stand Tektónica — RAR Imobiliária" data-catlabel="Stands">
+        <button class="work" data-cat="stands" data-name="Stand Tektónica — RAR Imobiliária" data-catlabel="Stands" data-photos="assets/04.jpg,assets/artevibe-eu/photo-1785163985286-f3nh.jpeg,assets/artevibe-eu/photo-1785163985833-phn9.jpeg,assets/artevibe-eu/photo-1785163986484-ioyh.jpeg" data-photocount="4">
           <img src="assets/04.jpg" alt="Stand personalizado na Tektónica para a RAR Imobiliária" decoding="async" />
-          <span class="num">04</span><span class="plus" aria-hidden="true">+</span>
+          <span class="num">04</span><span class="plus" aria-hidden="true">+</span><span class="fotos-badge">4 fotos</span>
           <span class="cap"><span class="cat">Stands</span><span class="name">Stand Tektónica — RAR Imobiliária</span></span>
         </button>
-        <button class="work" data-cat="viaturas" data-name="Carrinha em vinil — Lisboa e Amorim" data-catlabel="Viaturas e frotas">
+        <button class="work" data-cat="viaturas" data-name="Carrinha em vinil — Lisboa e Amorim" data-catlabel="Viaturas e frotas" data-photos="assets/05.jpg,assets/artevibe-eu/photo-1785165354990-5ckl.jpeg,assets/artevibe-eu/photo-1785165355654-o0kh.jpeg,assets/artevibe-eu/photo-1785165356092-8edu.jpeg" data-photocount="4">
           <img src="assets/05.jpg" alt="Decoração integral de carrinha comercial em vinil Lisboa e Amorim" decoding="async" />
-          <span class="num">05</span><span class="plus" aria-hidden="true">+</span>
+          <span class="num">05</span><span class="plus" aria-hidden="true">+</span><span class="fotos-badge">4 fotos</span>
           <span class="cap"><span class="cat">Viaturas e frotas</span><span class="name">Carrinha em vinil — Lisboa e Amorim</span></span>
         </button>
-        <button class="work w2" data-cat="embarcacoes" data-name="Embarcações — Piratas G25" data-catlabel="Embarcações">
+        <button class="work w2" data-cat="embarcacoes" data-name="Embarcações — Piratas G25" data-catlabel="Embarcações" data-photos="assets/06.jpg,assets/artevibe-eu/photo-1785165618445-020h.jpeg,assets/artevibe-eu/photo-1785165619019-dm71.jpeg,assets/artevibe-eu/photo-1785165619720-hrpv.jpeg" data-photocount="4">
           <img src="assets/06.jpg" alt="Decoração de embarcações Piratas G25" decoding="async" />
-          <span class="num">06</span><span class="plus" aria-hidden="true">+</span>
+          <span class="num">06</span><span class="plus" aria-hidden="true">+</span><span class="fotos-badge">4 fotos</span>
           <span class="cap"><span class="cat">Embarcações</span><span class="name">Embarcações — Piratas G25</span></span>
         </button>
-        <button class="work" data-cat="lojas" data-name="Loja — PC Sintra" data-catlabel="Lojas e montras">
+        <button class="work" data-cat="lojas" data-name="Loja — PC Sintra" data-catlabel="Lojas e montras" data-photos="assets/07.jpg,assets/artevibe-eu/photo-1785165843853-4hjk.jpeg,assets/artevibe-eu/photo-1785165844363-r8q2.jpeg,assets/artevibe-eu/photo-1785165844906-1s3i.jpeg" data-photocount="4">
           <img src="assets/07.jpg" alt="Comunicação visual para a loja PC Sintra" decoding="async" />
-          <span class="num">07</span><span class="plus" aria-hidden="true">+</span>
+          <span class="num">07</span><span class="plus" aria-hidden="true">+</span><span class="fotos-badge">4 fotos</span>
           <span class="cap"><span class="cat">Lojas e montras</span><span class="name">Loja — PC Sintra</span></span>
         </button>
-        <button class="work" data-cat="lojas" data-name="Loja e montras — Looks Beauty" data-catlabel="Lojas e montras">
+        <button class="work" data-cat="lojas" data-name="Loja e montras — Looks Beauty" data-catlabel="Lojas e montras" data-photos="assets/08.jpg,assets/artevibe-eu/photo-1785166364201-hgju.jpeg,assets/artevibe-eu/photo-1785166364820-z4mk.jpeg,assets/artevibe-eu/photo-1785166365471-h8xv.jpeg" data-photocount="4">
           <img src="assets/08.jpg" alt="Decoração de loja e montras Looks Beauty" decoding="async" />
-          <span class="num">08</span><span class="plus" aria-hidden="true">+</span>
+          <span class="num">08</span><span class="plus" aria-hidden="true">+</span><span class="fotos-badge">4 fotos</span>
           <span class="cap"><span class="cat">Lojas e montras</span><span class="name">Loja e montras — Looks Beauty</span></span>
         </button>
-        <button class="work h2" data-cat="lojas viaturas" data-name="Loja e viaturas — Vanity Formula" data-catlabel="Lojas e viaturas">
+        <button class="work h2" data-cat="lojas viaturas" data-name="Loja e viaturas — Vanity Formula" data-catlabel="Lojas e viaturas" data-photos="assets/09.jpg,assets/artevibe-eu/photo-1785166661351-z97h.jpeg,assets/artevibe-eu/photo-1785166662134-tmk2.jpeg,assets/artevibe-eu/photo-1785166662757-1gnd.jpeg" data-photocount="4">
           <img src="assets/09.jpg" alt="Decoração de loja e viaturas comerciais Vanity Formula" decoding="async" />
-          <span class="num">09</span><span class="plus" aria-hidden="true">+</span>
+          <span class="num">09</span><span class="plus" aria-hidden="true">+</span><span class="fotos-badge">4 fotos</span>
           <span class="cap"><span class="cat">Lojas e viaturas</span><span class="name">Loja e viaturas — Vanity Formula</span></span>
         </button>
-        <button class="work h2" data-cat="viaturas" data-name="Tesla em vinil — Chef Privado" data-catlabel="Viaturas e frotas">
+        <button class="work h2" data-cat="viaturas" data-name="Tesla em vinil — Chef Privado" data-catlabel="Viaturas e frotas" data-photos="assets/10.jpg,assets/artevibe-eu/photo-1785166793250-rbwq.jpeg,assets/artevibe-eu/photo-1785166794002-us3g.jpeg,assets/artevibe-eu/photo-1785166794783-3y67.jpeg" data-photocount="4">
           <img src="assets/10.jpg" alt="Decoração de Tesla em vinil" decoding="async" />
-          <span class="num">10</span><span class="plus" aria-hidden="true">+</span>
+          <span class="num">10</span><span class="plus" aria-hidden="true">+</span><span class="fotos-badge">4 fotos</span>
           <span class="cap"><span class="cat">Viaturas e frotas</span><span class="name">Tesla em vinil — Chef Privado</span></span>
         </button>
-        <button class="work w2" data-cat="stands" data-name="Stand SIAB — Macrofrio" data-catlabel="Stands">
+        <button class="work w2" data-cat="stands" data-name="Stand SIAB — Macrofrio" data-catlabel="Stands" data-photos="assets/11.jpg,assets/artevibe-eu/photo-1785166970131-4xy6.jpeg,assets/artevibe-eu/photo-1785166970830-9dcs.jpeg,assets/artevibe-eu/photo-1785166971510-zw82.jpeg" data-photocount="4">
           <img src="assets/11.jpg" alt="Stand personalizado na SIAB para a Macrofrio" decoding="async" />
-          <span class="num">11</span><span class="plus" aria-hidden="true">+</span>
+          <span class="num">11</span><span class="plus" aria-hidden="true">+</span><span class="fotos-badge">4 fotos</span>
           <span class="cap"><span class="cat">Stands</span><span class="name">Stand SIAB — Macrofrio</span></span>
         </button>
-        <button class="work" data-cat="stands" data-name="Stand SIAB — Lusiteca" data-catlabel="Stands">
+        <button class="work" data-cat="stands" data-name="Stand SIAB — Lusiteca" data-catlabel="Stands" data-photos="assets/12.jpg,assets/artevibe-eu/photo-1785167185359-bkpn.jpeg,assets/artevibe-eu/photo-1785167186009-x0xs.jpeg,assets/artevibe-eu/photo-1785167186478-m8ox.jpeg" data-photocount="4">
           <img src="assets/12.jpg" alt="Stand personalizado na SIAB para a Lusiteca" decoding="async" />
-          <span class="num">12</span><span class="plus" aria-hidden="true">+</span>
+          <span class="num">12</span><span class="plus" aria-hidden="true">+</span><span class="fotos-badge">4 fotos</span>
           <span class="cap"><span class="cat">Stands</span><span class="name">Stand SIAB — Lusiteca</span></span>
         </button>
         <div class="work-cta" id="workCta">
@@ -886,84 +872,6 @@
     </div>
   </section>
 
-
-  <!-- GALERIA COMPLETA -->
-  <section class="galeria section-pad" id="galeria">
-    <div class="wrap">
-      <div>
-        <p class="sec-index">Galeria</p>
-        <h2 class="sec-title">Trabalhos em <span class="red">mini-galerias 3D</span></h2>
-        <p class="sec-sub">Cada trabalho junta todas as suas fotografias, de vários ângulos. Passe o rato (ou toque) para o efeito 3D e toque no cartão para rodar as fotografias desse trabalho.</p>
-      </div>
-      <div class="gal-grid">
-        <figure class="stack3d" data-photos="assets/artevibe-eu/photo-1785162435073-rx94.jpeg,assets/artevibe-eu/photo-1785162435784-524k.jpeg,assets/artevibe-eu/photo-1785162436448-7hen.jpeg,assets/artevibe-eu/photo-1785160858411-rypn.jpeg" data-idx="0" tabindex="0" role="button" aria-label="Ver fotografias de Decoração integral de viatura — Lisboa & Amorim">
-          <span class="stack-layer l3"></span><span class="stack-layer l2"></span>
-          <img src="assets/artevibe-eu/photo-1785162435073-rx94.jpeg" alt="Decoração integral de viatura — Lisboa & Amorim" loading="lazy" decoding="async" />
-          <figcaption><span class="sname">Decoração integral de viatura — Lisboa & Amorim</span><span class="scount">1 / 4 · toque para rodar</span></figcaption>
-        </figure>
-        <figure class="stack3d" data-photos="assets/artevibe-eu/photo-1785163352154-0ihh.jpeg,assets/artevibe-eu/photo-1785163352729-8u31.jpeg,assets/artevibe-eu/photo-1785163353100-7ka3.jpeg,assets/artevibe-eu/photo-1785161047412-cxa1.jpeg" data-idx="0" tabindex="0" role="button" aria-label="Ver fotografias de Stand Tektónica — Sodeca">
-          <span class="stack-layer l3"></span><span class="stack-layer l2"></span>
-          <img src="assets/artevibe-eu/photo-1785163352154-0ihh.jpeg" alt="Stand Tektónica — Sodeca" loading="lazy" decoding="async" />
-          <figcaption><span class="sname">Stand Tektónica — Sodeca</span><span class="scount">1 / 4 · toque para rodar</span></figcaption>
-        </figure>
-        <figure class="stack3d" data-photos="assets/artevibe-eu/photo-1785163654590-6awn.jpeg,assets/artevibe-eu/photo-1785163655063-ctqw.jpeg,assets/artevibe-eu/photo-1785163655526-vc7i.jpeg" data-idx="0" tabindex="0" role="button" aria-label="Ver fotografias de Carrinha com mudança de cor — Rui Silvina">
-          <span class="stack-layer l3"></span><span class="stack-layer l2"></span>
-          <img src="assets/artevibe-eu/photo-1785163654590-6awn.jpeg" alt="Carrinha com mudança de cor — Rui Silvina" loading="lazy" decoding="async" />
-          <figcaption><span class="sname">Carrinha com mudança de cor — Rui Silvina</span><span class="scount">1 / 3 · toque para rodar</span></figcaption>
-        </figure>
-        <figure class="stack3d" data-photos="assets/artevibe-eu/photo-1785163985286-f3nh.jpeg,assets/artevibe-eu/photo-1785163985833-phn9.jpeg,assets/artevibe-eu/photo-1785163986484-ioyh.jpeg" data-idx="0" tabindex="0" role="button" aria-label="Ver fotografias de Stand Tektónica — RAR Imobiliária">
-          <span class="stack-layer l3"></span><span class="stack-layer l2"></span>
-          <img src="assets/artevibe-eu/photo-1785163985286-f3nh.jpeg" alt="Stand Tektónica — RAR Imobiliária" loading="lazy" decoding="async" />
-          <figcaption><span class="sname">Stand Tektónica — RAR Imobiliária</span><span class="scount">1 / 3 · toque para rodar</span></figcaption>
-        </figure>
-        <figure class="stack3d" data-photos="assets/artevibe-eu/photo-1785165354990-5ckl.jpeg,assets/artevibe-eu/photo-1785165355654-o0kh.jpeg,assets/artevibe-eu/photo-1785165356092-8edu.jpeg" data-idx="0" tabindex="0" role="button" aria-label="Ver fotografias de Carrinha em vinil — Lisboa & Amorim">
-          <span class="stack-layer l3"></span><span class="stack-layer l2"></span>
-          <img src="assets/artevibe-eu/photo-1785165354990-5ckl.jpeg" alt="Carrinha em vinil — Lisboa & Amorim" loading="lazy" decoding="async" />
-          <figcaption><span class="sname">Carrinha em vinil — Lisboa & Amorim</span><span class="scount">1 / 3 · toque para rodar</span></figcaption>
-        </figure>
-        <figure class="stack3d" data-photos="assets/artevibe-eu/photo-1785165618445-020h.jpeg,assets/artevibe-eu/photo-1785165619019-dm71.jpeg,assets/artevibe-eu/photo-1785165619720-hrpv.jpeg" data-idx="0" tabindex="0" role="button" aria-label="Ver fotografias de Decoração de embarcações — Piratas G25">
-          <span class="stack-layer l3"></span><span class="stack-layer l2"></span>
-          <img src="assets/artevibe-eu/photo-1785165618445-020h.jpeg" alt="Decoração de embarcações — Piratas G25" loading="lazy" decoding="async" />
-          <figcaption><span class="sname">Decoração de embarcações — Piratas G25</span><span class="scount">1 / 3 · toque para rodar</span></figcaption>
-        </figure>
-        <figure class="stack3d" data-photos="assets/artevibe-eu/photo-1785165843853-4hjk.jpeg,assets/artevibe-eu/photo-1785165844363-r8q2.jpeg,assets/artevibe-eu/photo-1785165844906-1s3i.jpeg" data-idx="0" tabindex="0" role="button" aria-label="Ver fotografias de Comunicação visual de loja — PC Sintra">
-          <span class="stack-layer l3"></span><span class="stack-layer l2"></span>
-          <img src="assets/artevibe-eu/photo-1785165843853-4hjk.jpeg" alt="Comunicação visual de loja — PC Sintra" loading="lazy" decoding="async" />
-          <figcaption><span class="sname">Comunicação visual de loja — PC Sintra</span><span class="scount">1 / 3 · toque para rodar</span></figcaption>
-        </figure>
-        <figure class="stack3d" data-photos="assets/artevibe-eu/photo-1785166364201-hgju.jpeg,assets/artevibe-eu/photo-1785166364820-z4mk.jpeg,assets/artevibe-eu/photo-1785166365471-h8xv.jpeg" data-idx="0" tabindex="0" role="button" aria-label="Ver fotografias de Loja e montras — Looks Beauty">
-          <span class="stack-layer l3"></span><span class="stack-layer l2"></span>
-          <img src="assets/artevibe-eu/photo-1785166364201-hgju.jpeg" alt="Loja e montras — Looks Beauty" loading="lazy" decoding="async" />
-          <figcaption><span class="sname">Loja e montras — Looks Beauty</span><span class="scount">1 / 3 · toque para rodar</span></figcaption>
-        </figure>
-        <figure class="stack3d" data-photos="assets/artevibe-eu/photo-1785166661351-z97h.jpeg,assets/artevibe-eu/photo-1785166662134-tmk2.jpeg,assets/artevibe-eu/photo-1785166662757-1gnd.jpeg" data-idx="0" tabindex="0" role="button" aria-label="Ver fotografias de Loja e viaturas — Vanity Formula">
-          <span class="stack-layer l3"></span><span class="stack-layer l2"></span>
-          <img src="assets/artevibe-eu/photo-1785166661351-z97h.jpeg" alt="Loja e viaturas — Vanity Formula" loading="lazy" decoding="async" />
-          <figcaption><span class="sname">Loja e viaturas — Vanity Formula</span><span class="scount">1 / 3 · toque para rodar</span></figcaption>
-        </figure>
-        <figure class="stack3d" data-photos="assets/artevibe-eu/photo-1785166793250-rbwq.jpeg,assets/artevibe-eu/photo-1785166794002-us3g.jpeg,assets/artevibe-eu/photo-1785166794783-3y67.jpeg" data-idx="0" tabindex="0" role="button" aria-label="Ver fotografias de Tesla em vinil — Chef Privado">
-          <span class="stack-layer l3"></span><span class="stack-layer l2"></span>
-          <img src="assets/artevibe-eu/photo-1785166793250-rbwq.jpeg" alt="Tesla em vinil — Chef Privado" loading="lazy" decoding="async" />
-          <figcaption><span class="sname">Tesla em vinil — Chef Privado</span><span class="scount">1 / 3 · toque para rodar</span></figcaption>
-        </figure>
-        <figure class="stack3d" data-photos="assets/artevibe-eu/photo-1785166970131-4xy6.jpeg,assets/artevibe-eu/photo-1785166970830-9dcs.jpeg,assets/artevibe-eu/photo-1785166971510-zw82.jpeg" data-idx="0" tabindex="0" role="button" aria-label="Ver fotografias de Stand SIAB — Macrofrio">
-          <span class="stack-layer l3"></span><span class="stack-layer l2"></span>
-          <img src="assets/artevibe-eu/photo-1785166970131-4xy6.jpeg" alt="Stand SIAB — Macrofrio" loading="lazy" decoding="async" />
-          <figcaption><span class="sname">Stand SIAB — Macrofrio</span><span class="scount">1 / 3 · toque para rodar</span></figcaption>
-        </figure>
-        <figure class="stack3d" data-photos="assets/artevibe-eu/photo-1785167185359-bkpn.jpeg,assets/artevibe-eu/photo-1785167186009-x0xs.jpeg,assets/artevibe-eu/photo-1785167186478-m8ox.jpeg" data-idx="0" tabindex="0" role="button" aria-label="Ver fotografias de Stand SIAB — Lusiteca">
-          <span class="stack-layer l3"></span><span class="stack-layer l2"></span>
-          <img src="assets/artevibe-eu/photo-1785167185359-bkpn.jpeg" alt="Stand SIAB — Lusiteca" loading="lazy" decoding="async" />
-          <figcaption><span class="sname">Stand SIAB — Lusiteca</span><span class="scount">1 / 3 · toque para rodar</span></figcaption>
-        </figure>
-        <figure class="stack3d" data-photos="assets/artevibe-eu/photo-1784969935744-paqg.jpeg,assets/artevibe-eu/photo-1784974974348-ekcw.jpeg,assets/artevibe-eu/photo-1784975240743-kx1g.jpeg,assets/artevibe-eu/photo-1784975297736-6ibq.jpeg,assets/artevibe-eu/photo-1785159872612-6olf.jpeg" data-idx="0" tabindex="0" role="button" aria-label="Ver fotografias de Arte Vibe — bastidores">
-          <span class="stack-layer l3"></span><span class="stack-layer l2"></span>
-          <img src="assets/artevibe-eu/photo-1784969935744-paqg.jpeg" alt="Arte Vibe — bastidores" loading="lazy" decoding="async" />
-          <figcaption><span class="sname">Arte Vibe — bastidores</span><span class="scount">1 / 5 · toque para rodar</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
 
   <!-- SERVIÇOS -->
   <section class="servicos section-pad" id="servicos">
@@ -1277,21 +1185,23 @@
   var lbWhats = document.getElementById("lbWhats");
   var lbIndex = 0, lastFocus = null;
 
+  var lbPhotos = [], lbWork = null;
   function showLb(i){
-    lbIndex = (i + visibleWorks.length) % visibleWorks.length;
-    var w = visibleWorks[lbIndex];
-    var img = w.querySelector("img");
-    lbImg.src = img.src;
-    lbImg.alt = img.alt;
-    lbCat.textContent = w.getAttribute("data-catlabel");
-    lbName.textContent = w.getAttribute("data-name");
-    lbCount.textContent = (lbIndex + 1) + " / " + visibleWorks.length;
-    var msg = "Olá, vim do site da Arte Vibe e queria pedir um orçamento para um trabalho como este: " + w.getAttribute("data-name") + ".";
+    lbIndex = (i + lbPhotos.length) % lbPhotos.length;
+    lbImg.src = lbPhotos[lbIndex];
+    lbImg.alt = lbWork.getAttribute("data-name");
+    lbCat.textContent = lbWork.getAttribute("data-catlabel");
+    lbName.textContent = lbWork.getAttribute("data-name");
+    lbCount.textContent = "Foto " + (lbIndex + 1) + " / " + lbPhotos.length;
+    var msg = "Olá, vim do site da Arte Vibe e queria pedir um orçamento para um trabalho como este: " + lbWork.getAttribute("data-name") + ".";
     lbWhats.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
   }
   function openLb(work){
     lastFocus = work;
-    showLb(visibleWorks.indexOf(work));
+    lbWork = work;
+    var dp = work.getAttribute("data-photos");
+    lbPhotos = dp ? dp.split(",") : [work.querySelector("img").src];
+    showLb(0);
     lb.classList.add("open");
     document.body.style.overflow = "hidden";
     document.getElementById("lbClose").focus();
@@ -1404,18 +1314,6 @@
   });
 })();
 
-  /* Mini-galerias 3D: tocar roda as fotografias do trabalho */
-  document.querySelectorAll(".stack3d").forEach(function(card){
-    function cycle(){
-      var photos = card.getAttribute("data-photos").split(",");
-      var idx = (parseInt(card.getAttribute("data-idx"),10) + 1) % photos.length;
-      card.setAttribute("data-idx", idx);
-      card.querySelector("img").src = photos[idx];
-      card.querySelector(".scount").textContent = (idx+1) + " / " + photos.length + " · toque para rodar";
-    }
-    card.addEventListener("click", cycle);
-    card.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); cycle(); } });
-  });
 </script>
 </body>
 </html>
